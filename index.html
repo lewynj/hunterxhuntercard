@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUNTER ASSOCIATION // Official License Issuance Terminal</title>
+  <meta name="description" content="Official Hunter Association License Issuance Terminal. Generate authentic anime-accurate Hunter x Hunter License ID cards in Portrait and Landscape with custom photo upload and 3x PNG export." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ha: {
+              obsidian: '#0A0C10',
+              slate: '#12151C',
+              slateLight: '#171B24',
+              border: '#232834',
+              crimson: '#D92638',
+              crimsonHover: '#B91C2C',
+              ice: '#D5EDF2',
+              gold: '#D4AF37',
+              bronze: '#CD7F32',
+              platinum: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0A0C10;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Tactical Grid Background */
+    .tactical-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(213, 237, 242, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 237, 242, 0.03) 1px, transparent 1px);
+    }
+
+    /* Sharp Hunter Association Dossier Corner Brackets */
+    .dossier-panel {
+      position: relative;
+      background: linear-gradient(180deg, rgba(18, 21, 28, 0.94) 0%, rgba(14, 17, 23, 0.98) 100%);
+      border: 1px solid #232834;
+    }
+
+    .dossier-panel::before,
+    .dossier-panel::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: rgba(213, 237, 242, 0.45);
+    }
+
+    .dossier-panel::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+      border-top-left-radius: 6px;
+    }
+
+    .dossier-panel::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Red Diamond Bullet Marker */
+    .diamond-marker {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #D92638;
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(217, 38, 56, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* Verification Stage Spotlight & Viewfinder Marks */
+    .stage-spotlight {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(217, 38, 56, 0.11) 0%, rgba(213, 237, 242, 0.04) 36%, rgba(10, 12, 16, 0.92) 76%);
+    }
+
+    .viewfinder-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      border-color: rgba(213, 237, 242, 0.35);
+    }
+
+    /* 3D Card Tilt & Dynamic Holographic Glare */
+    .card-stage {
+      perspective: 1400px;
+    }
+
+    .card-3d-wrapper {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.25s ease-out;
+      border-radius: 22px;
+      will-change: transform;
+      cursor: grab;
+    }
+
+    .card-3d-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .card-3d-wrapper.tilt-disabled {
+      transform: none !important;
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(213, 237, 242, 0.14) 24%,
+        rgba(217, 38, 56, 0.07) 44%,
+        transparent 70%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .card-3d-wrapper.sheen-active:hover .card-glare {
+      opacity: 1;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: #232834;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      transform: rotate(45deg);
+      background: #D92638;
+      border: 2px solid #F8FAFC;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 0 8px rgba(217, 38, 56, 0.5);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: rotate(45deg) scale(1.15);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: #D92638;
+      border: 2px solid #F8FAFC;
+      cursor: pointer;
+    }
+
+    /* Toast Animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .toast-enter {
+      animation: slideUpFade 0.24s ease forwards;
+    }
+  </style>
+</head>
+<body class="tactical-grid min-h-screen flex flex-col relative selection:bg-ha-crimson selection:text-white">
+
+  <!-- Background Faint Hunter Association XX Watermark -->
+  <div class="fixed inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0" aria-hidden="true">
+    <svg viewBox="0 0 500 340" class="w-[760px] max-w-[92vw] opacity-[0.03]">
+      <rect x="12" y="12" width="476" height="316" fill="none" stroke="#D5EDF2" stroke-width="6" />
+      <rect x="28" y="28" width="444" height="284" fill="none" stroke="#D5EDF2" stroke-width="3" />
+      <polygon points="250,48 318,170 250,292 182,170" fill="#D92638" />
+      <path d="M78 52 H150 L250 198 L350 52 H422 L288 220 L422 288 H350 L250 232 L150 288 H78 L212 220 Z" fill="#D5EDF2" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       HEADER: HUNTER ASSOCIATION NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-30 border-b border-ha-border bg-ha-obsidian/90 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+
+      <!-- Left: Official Hunter Association Emblem + Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-9 rounded-md bg-white p-[2.5px] shadow-[0_0_20px_rgba(217,38,56,0.22)] shrink-0">
+          <svg viewBox="0 0 120 84" class="w-full h-full block" aria-label="Hunter Association Emblem">
+            <rect x="1" y="1" width="118" height="82" fill="#FFFFFF" stroke="#14161A" stroke-width="3" />
+            <rect x="6" y="6" width="108" height="72" fill="#FFFFFF" stroke="#14161A" stroke-width="2" />
+            <polygon points="60,13 77,42 60,71 43,42" fill="#D92638" />
+            <path d="M18 14 H37 L60 47 L83 14 H102 L72 52 L102 70 H83 L60 55 L37 70 H18 L48 52 Z" fill="#14161A" />
+            <polygon points="60,19 71,42 60,65 49,42" fill="#D92638" />
+            <rect x="14" y="12" width="24" height="4" fill="#14161A" />
+            <rect x="46" y="12" width="28" height="4" fill="#14161A" />
+            <rect x="82" y="12" width="24" height="4" fill="#14161A" />
+            <rect x="14" y="68" width="24" height="4" fill="#14161A" />
+            <rect x="46" y="68" width="28" height="4" fill="#14161A" />
+            <rect x="82" y="68" width="24" height="4" fill="#14161A" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-sm sm:text-base font-black tracking-[0.14em] text-white uppercase leading-none">
+              HUNTER ASSOCIATION
+            </h1>
+            <!-- Decorative Hunter Script SVG Glyph Bar -->
+            <svg viewBox="0 0 140 16" class="hidden xl:block h-3.5 w-auto text-ha-ice/55" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3 H12 M7 3 V13 M1 13 H13" />
+              <path d="M20 3 L23 7 M26 3 L28 6 M32 4 Q29 11 22 13" />
+              <path d="M44 3 V13 M38 13 H50" />
+              <path d="M56 3 L66 13 M66 3 L56 13" />
+              <path d="M78 3 V13 H70" />
+              <circle cx="88" cy="8" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M98 13 V3 L93 9 H102" />
+              <path d="M118 3 L109 13" />
+              <circle cx="111" cy="5" r="1.5" />
+              <circle cx="117" cy="11" r="1.5" />
+              <path d="M126 3 L135 13 M130 8 L125 13" />
+            </svg>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] text-ha-ice/70 mt-1">
+            OFFICIAL LICENSE ISSUANCE TERMINAL // REGISTRY 287
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Network Status Pill + Quick Orientation Switcher -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-ha-slate border border-ha-border">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-[10px] font-mono font-semibold tracking-wider text-ha-ice/90">
+            HUNTER NETWORK: ACTIVE
+          </span>
+        </div>
+
+        <!-- Orientation Switcher -->
+        <div class="flex items-center bg-ha-slate p-1 rounded-lg border border-ha-border" role="tablist" aria-label="License Orientation">
+          <button id="btnViewPortrait" type="button" class="px-3 py-1.5 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider rounded-md transition-all bg-ha-crimson text-white shadow-sm">
+            Portrait
+          </button>
+          <button id="btnViewLandscape" type="button" class="px-3 py-1.5 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider rounded-md transition-all text-gray-400 hover:text-white">
+            Landscape
+          </button>
+          <button id="btnViewBoth" type="button" class="px-3 py-1.5 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider rounded-md transition-all text-gray-400 hover:text-white hidden md:inline-flex">
+            Side-by-Side
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN WORKSPACE
+  ========================================================== -->
+  <main class="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- =======================================================
+           LEFT SIDEBAR: APPLICANT DOSSIER
+      ======================================================== -->
+      <aside class="lg:col-span-5 xl:col-span-4 space-y-5 order-2 lg:order-1">
+
+        <!-- Dossier Header Banner -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="diamond-marker"></span>
+            <span class="text-xs font-mono font-bold tracking-[0.18em] text-ha-ice uppercase">
+              APPLICANT DOSSIER
+            </span>
+          </div>
+          <span class="text-[10px] font-mono text-gray-500">CLEARANCE: EXAM PASS</span>
+        </div>
+
+        <!-- 1. BIOMETRIC CAPTURE (Photo Upload & Framing) -->
+        <section class="dossier-panel rounded-xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-[0.14em] text-white flex items-center gap-2.5">
+              <span class="diamond-marker"></span>
+              01 // Biometric Capture
+            </h2>
+            <button id="btnRemovePhoto" type="button" class="hidden text-[11px] font-mono text-ha-crimson hover:text-red-400 transition">
+              [CLEAR]
+            </button>
+          </div>
+
+          <!-- Upload Dropzone -->
+          <div id="dropzone" class="group relative border border-dashed border-ha-border hover:border-ha-crimson/80 rounded-lg p-5 text-center cursor-pointer transition-all bg-ha-obsidian/70 hover:bg-ha-obsidian">
+            <input id="photoInput" type="file" accept="image/*" class="hidden" />
+            <div class="flex flex-col items-center justify-center gap-2">
+              <div class="w-10 h-10 rounded-lg bg-ha-slate border border-ha-border flex items-center justify-center text-ha-ice/80 group-hover:text-ha-crimson group-hover:border-ha-crimson/50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-gray-200">Upload Applicant ID Photo</p>
+              <p class="text-[11px] font-mono text-gray-400">Click, drag &amp; drop, or drag directly on card</p>
+            </div>
+          </div>
+
+          <!-- Zoom & Pan Controls -->
+          <div id="photoControls" class="mt-4 space-y-3.5 opacity-45 pointer-events-none transition-opacity">
+            <div>
+              <div class="flex justify-between text-[11px] font-mono mb-1.5">
+                <label for="zoomSlider" class="text-gray-300">MAGNIFICATION</label>
+                <span id="zoomValue" class="text-ha-ice">1.00×</span>
+              </div>
+              <input id="zoomSlider" type="range" min="1" max="3" step="0.02" value="1" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1.5">
+                  <label for="panXSlider" class="text-gray-300">OFFSET X</label>
+                  <span id="panXValue" class="text-ha-ice">0%</span>
+                </div>
+                <input id="panXSlider" type="range" min="-100" max="100" step="1" value="0" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1.5">
+                  <label for="panYSlider" class="text-gray-300">OFFSET Y</label>
+                  <span id="panYValue" class="text-ha-ice">0%</span>
+                </div>
+                <input id="panYSlider" type="range" min="-100" max="100" step="1" value="0" class="w-full" />
+              </div>
+            </div>
+
+            <button id="btnResetPhoto" type="button" class="w-full py-2 text-[11px] font-mono uppercase tracking-wider text-gray-300 bg-ha-obsidian hover:bg-ha-border/60 border border-ha-border rounded-lg transition">
+              Reset Framing
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. ISSUANCE FORMAT (Pure Anime vs Custom Hunter Info) -->
+        <section class="dossier-panel rounded-xl p-5 shadow-xl space-y-4">
+          <h2 class="text-xs font-mono font-bold uppercase tracking-[0.14em] text-white flex items-center gap-2.5">
+            <span class="diamond-marker"></span>
+            02 // Issuance Format
+          </h2>
+
+          <div class="grid grid-cols-2 gap-2 p-1 bg-ha-obsidian rounded-lg border border-ha-border">
+            <button id="btnModeAnime" type="button" class="py-2 px-3 text-xs font-mono font-bold uppercase tracking-wider rounded-md transition bg-ha-ice text-ha-obsidian shadow-sm">
+              Pure Anime
+            </button>
+            <button id="btnModeCustom" type="button" class="py-2 px-3 text-xs font-mono font-bold uppercase tracking-wider rounded-md transition text-gray-400 hover:text-white">
+              Custom Info
+            </button>
+          </div>
+
+          <p id="modeDescription" class="text-xs text-gray-400 leading-relaxed">
+            Exact anime replica: features authentic Hunter × Hunter script glyphs across the ice-blue lower panel with zero English text.
+          </p>
+
+          <!-- Custom Hunter Info Fields -->
+          <div id="customFields" class="hidden space-y-3.5 pt-3 border-t border-ha-border">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputName" class="block text-[11px] font-mono text-gray-400 uppercase mb-1">Hunter Name</label>
+                <input id="inputName" type="text" maxlength="22" placeholder="GON FREECSS" value="GON FREECSS"
+                  class="w-full px-3 py-2 text-sm bg-ha-obsidian border border-ha-border rounded-lg text-white placeholder-gray-600 focus:outline-none focus:border-ha-crimson transition" />
+              </div>
+
+              <div>
+                <label for="inputLicenseNo" class="block text-[11px] font-mono text-gray-400 uppercase mb-1">License ID No.</label>
+                <input id="inputLicenseNo" type="text" maxlength="14" placeholder="#405-8821" value="#405-8821"
+                  class="w-full px-3 py-2 text-sm font-mono bg-ha-obsidian border border-ha-border rounded-lg text-white placeholder-gray-600 focus:outline-none focus:border-ha-crimson transition" />
+              </div>
+            </div>
+
+            <!-- Hunter Class -->
+            <div>
+              <label for="selectClass" class="block text-[11px] font-mono text-gray-400 uppercase mb-1">Hunter Class</label>
+              <select id="selectClass"
+                class="w-full px-3 py-2 text-sm bg-ha-obsidian border border-ha-border rounded-lg text-white focus:outline-none focus:border-ha-crimson transition">
+                <option value="BLACKLIST HUNTER">Blacklist Hunter</option>
+                <option value="TREASURE HUNTER">Treasure Hunter</option>
+                <option value="GOURMET HUNTER">Gourmet Hunter</option>
+                <option value="BEAST HUNTER">Beast Hunter</option>
+                <option value="RUINS HUNTER">Ruins Hunter</option>
+                <option value="CRIME HUNTER">Crime Hunter</option>
+                <option value="HACKER HUNTER">Hacker Hunter</option>
+                <option value="MUSIC HUNTER">Music Hunter</option>
+                <option value="SEA HUNTER">Sea Hunter</option>
+              </select>
+            </div>
+
+            <!-- Nen Type Selector with Hex-Diagram Icon -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-mono text-gray-400 uppercase">Nen Affinity</label>
+                <div class="flex items-center gap-1.5 text-[11px] font-mono text-ha-ice">
+                  <!-- Mini Nen Hex Diagram Icon -->
+                  <svg id="nenHexIcon" viewBox="0 0 36 36" class="w-5 h-5" aria-hidden="true">
+                    <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="none" stroke="#475569" stroke-width="1.6" />
+                    <circle id="nenDot-ENHANCER" cx="18" cy="3" r="3" fill="#D92638" />
+                    <circle id="nenDot-TRANSMUTER" cx="31" cy="10.5" r="2.2" fill="#64748B" />
+                    <circle id="nenDot-CONJURER" cx="31" cy="25.5" r="2.2" fill="#64748B" />
+                    <circle id="nenDot-SPECIALIST" cx="18" cy="33" r="2.2" fill="#64748B" />
+                    <circle id="nenDot-MANIPULATOR" cx="5" cy="25.5" r="2.2" fill="#64748B" />
+                    <circle id="nenDot-EMITTER" cx="5" cy="10.5" r="2.2" fill="#64748B" />
+                  </svg>
+                  <span id="nenActiveLabel">ENHANCER</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5" id="nenTypeGroup">
+                <button type="button" data-nen="ENHANCER" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-crimson bg-ha-crimson/20 text-white transition">Enhancer</button>
+                <button type="button" data-nen="TRANSMUTER" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-border bg-ha-obsidian text-gray-400 hover:text-white transition">Transmuter</button>
+                <button type="button" data-nen="CONJURER" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-border bg-ha-obsidian text-gray-400 hover:text-white transition">Conjurer</button>
+                <button type="button" data-nen="EMITTER" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-border bg-ha-obsidian text-gray-400 hover:text-white transition">Emitter</button>
+                <button type="button" data-nen="MANIPULATOR" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-border bg-ha-obsidian text-gray-400 hover:text-white transition">Manipulator</button>
+                <button type="button" data-nen="SPECIALIST" class="nen-btn py-1.5 px-2 text-[11px] font-mono font-semibold rounded-md border border-ha-border bg-ha-obsidian text-gray-400 hover:text-white transition">Specialist</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. STAR RANK (License Tier / Finish) -->
+        <section class="dossier-panel rounded-xl p-5 shadow-xl space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-[0.14em] text-white flex items-center gap-2.5">
+              <span class="diamond-marker"></span>
+              03 // Star Rank Finish
+            </h2>
+            <span id="tierBadge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-ha-obsidian border border-ha-border text-ha-ice">Standard</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2" id="starRankGroup">
+            <button type="button" data-stars="0" class="star-btn flex flex-col items-start p-2.5 rounded-lg border border-ha-crimson bg-ha-crimson/15 text-left transition">
+              <span class="text-xs font-bold text-white">Standard</span>
+              <span class="text-[10px] font-mono text-gray-400">Classic Anime Shell</span>
+            </button>
+            <button type="button" data-stars="1" class="star-btn flex flex-col items-start p-2.5 rounded-lg border border-ha-border bg-ha-obsidian hover:border-ha-bronze/60 text-left transition">
+              <span class="text-xs font-bold text-amber-400">★ 1-Star Hunter</span>
+              <span class="text-[10px] font-mono text-gray-400">Bronze-Gold Trim</span>
+            </button>
+            <button type="button" data-stars="2" class="star-btn flex flex-col items-start p-2.5 rounded-lg border border-ha-border bg-ha-obsidian hover:border-slate-300/60 text-left transition">
+              <span class="text-xs font-bold text-slate-200">★★ 2-Star Hunter</span>
+              <span class="text-[10px] font-mono text-gray-400">Platinum Sheen</span>
+            </button>
+            <button type="button" data-stars="3" class="star-btn flex flex-col items-start p-2.5 rounded-lg border border-ha-border bg-ha-obsidian hover:border-ha-gold/70 text-left transition">
+              <span class="text-xs font-bold text-ha-gold">★★★ 3-Star VIP</span>
+              <span class="text-[10px] font-mono text-gray-400">Metallic Gold Trim</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. VISUAL EFFECTS & HIGH-RES EXPORT -->
+        <section class="dossier-panel rounded-xl p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-white block">3D Tilt &amp; Holographic Glare</span>
+              <span class="text-[11px] text-gray-400">Interactive metallic light reflection</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="toggleSheen" type="checkbox" checked class="sr-only peer" />
+              <div class="w-10 h-5 bg-ha-obsidian border border-ha-border rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 peer-checked:after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ha-crimson peer-checked:border-ha-crimson"></div>
+            </label>
+          </div>
+
+          <div class="pt-3 border-t border-ha-border space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400">
+              <span>HIGH-RES 3× PNG EXPORT</span>
+              <span class="text-ha-ice">NO WATERMARK</span>
+            </div>
+
+            <button id="btnDownloadPortrait" type="button"
+              class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg bg-ha-crimson hover:bg-ha-crimsonHover active:scale-[0.99] text-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(217,38,56,0.32)] transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              Issue &amp; Download Portrait PNG
+            </button>
+
+            <button id="btnDownloadLandscape" type="button"
+              class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-lg bg-ha-obsidian hover:bg-ha-slateLight border border-ha-ice/35 hover:border-ha-ice text-ha-ice text-xs sm:text-sm font-mono font-bold uppercase tracking-wider transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              Issue &amp; Download Landscape PNG
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- =======================================================
+           RIGHT WORKSPACE: LICENSE VERIFICATION STAGE
+      ======================================================== -->
+      <section class="lg:col-span-7 xl:col-span-8 order-1 lg:order-2 flex flex-col gap-3">
+
+        <!-- Stage Top Meta Bar -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="diamond-marker"></span>
+            <span class="text-xs font-mono font-bold tracking-[0.18em] text-ha-ice uppercase">
+              LICENSE VERIFICATION STAGE
+            </span>
+          </div>
+          <span class="text-[10px] font-mono text-gray-500 hidden sm:inline">DRAG PHOTO ON CARD TO REPOSITION</span>
+        </div>
+
+        <!-- Stage Canvas Area -->
+        <div class="stage-spotlight relative w-full border border-ha-border rounded-2xl p-6 sm:p-10 lg:p-12 flex flex-col items-center justify-center min-h-[500px] lg:min-h-[760px] overflow-hidden shadow-2xl">
+
+          <!-- Viewfinder Corner Brackets -->
+          <span class="viewfinder-corner top-4 left-4 border-t-2 border-l-2"></span>
+          <span class="viewfinder-corner top-4 right-4 border-t-2 border-r-2"></span>
+          <span class="viewfinder-corner bottom-4 left-4 border-b-2 border-l-2"></span>
+          <span class="viewfinder-corner bottom-4 right-4 border-b-2 border-r-2"></span>
+
+          <!-- Subtle Top-Left & Bottom-Right HUD Readouts -->
+          <div class="absolute top-5 left-10 text-[10px] font-mono tracking-widest text-ha-ice/35 pointer-events-none hidden sm:block">
+            AUTH // H×H-287-VERIFIED
+          </div>
+          <div class="absolute bottom-5 right-10 text-[10px] font-mono tracking-widest text-ha-ice/35 pointer-events-none hidden sm:block">
+            3× RENDER PIPELINE READY
+          </div>
+
+          <!-- Interactive Cards Stage -->
+          <div id="previewStage" class="relative z-10 w-full flex flex-col xl:flex-row items-center justify-center gap-8 lg:gap-10">
+
+            <!-- Portrait Card (1260 x 2000 @ 3x Crisp Resolution) -->
+            <div id="portraitContainer" class="card-stage flex flex-col items-center gap-3.5 w-full max-w-[340px] sm:max-w-[390px]">
+              <div class="card-3d-wrapper sheen-active w-full shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]" data-tilt>
+                <canvas id="portraitCanvas" width="1260" height="2000" class="w-full h-auto block rounded-[22px] select-none"></canvas>
+                <div class="card-glare"></div>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-mono tracking-widest text-gray-400">
+                <span class="w-1.5 h-1.5 bg-ha-crimson rotate-45"></span>
+                <span>PORTRAIT // 1260 × 2000 PX</span>
+              </div>
+            </div>
+
+            <!-- Landscape Card (2000 x 1260 @ 3x Crisp Resolution) -->
+            <div id="landscapeContainer" class="card-stage hidden flex-col items-center gap-3.5 w-full max-w-[600px]">
+              <div class="card-3d-wrapper sheen-active w-full shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]" data-tilt>
+                <canvas id="landscapeCanvas" width="2000" height="1260" class="w-full h-auto block rounded-[22px] select-none"></canvas>
+                <div class="card-glare"></div>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-mono tracking-widest text-gray-400">
+                <span class="w-1.5 h-1.5 bg-ha-ice rotate-45"></span>
+                <span>LANDSCAPE // 2000 × 1260 PX</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-lg bg-ha-slate border border-ha-crimson/60 text-xs sm:text-sm font-mono text-white shadow-2xl flex items-center gap-2.5">
+    <span class="diamond-marker"></span>
+    <span id="toastMessage">License Issued!</span>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & 3× CANVAS RENDERER
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. STATE
+      // ==========================================
+      const state = {
+        view: 'portrait', // 'portrait' | 'landscape' | 'both'
+        mode: 'anime',    // 'anime' | 'custom'
+        sheenEnabled: true,
+        photo: null,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        hunterName: 'GON FREECSS',
+        licenseNo: '#405-8821',
+        hunterClass: 'BLACKLIST HUNTER',
+        nenType: 'ENHANCER',
+        stars: 0          // 0=Standard, 1=1-Star, 2=2-Star, 3=3-Star
+      };
+
+      const NEN_COLORS = {
+        ENHANCER: '#22C55E',
+        TRANSMUTER: '#A855F7',
+        CONJURER: '#EF4444',
+        EMITTER: '#F59E0B',
+        MANIPULATOR: '#3B82F6',
+        SPECIALIST: '#EC4899'
+      };
+
+      // ==========================================
+      // 2. DOM REFERENCES
+      // ==========================================
+      const portraitCanvas = document.getElementById('portraitCanvas');
+      const landscapeCanvas = document.getElementById('landscapeCanvas');
+      const portraitContainer = document.getElementById('portraitContainer');
+      const landscapeContainer = document.getElementById('landscapeContainer');
+
+      const btnViewPortrait = document.getElementById('btnViewPortrait');
+      const btnViewLandscape = document.getElementById('btnViewLandscape');
+      const btnViewBoth = document.getElementById('btnViewBoth');
+
+      const dropzone = document.getElementById('dropzone');
+      const photoInput = document.getElementById('photoInput');
+      const photoControls = document.getElementById('photoControls');
+      const btnRemovePhoto = document.getElementById('btnRemovePhoto');
+      const btnResetPhoto = document.getElementById('btnResetPhoto');
+
+      const zoomSlider = document.getElementById('zoomSlider');
+      const panXSlider = document.getElementById('panXSlider');
+      const panYSlider = document.getElementById('panYSlider');
+      const zoomValue = document.getElementById('zoomValue');
+      const panXValue = document.getElementById('panXValue');
+      const panYValue = document.getElementById('panYValue');
+
+      const btnModeAnime = document.getElementById('btnModeAnime');
+      const btnModeCustom = document.getElementById('btnModeCustom');
+      const modeDescription = document.getElementById('modeDescription');
+      const customFields = document.getElementById('customFields');
+
+      const inputName = document.getElementById('inputName');
+      const inputLicenseNo = document.getElementById('inputLicenseNo');
+      const selectClass = document.getElementById('selectClass');
+      const nenBtns = document.querySelectorAll('.nen-btn');
+      const nenActiveLabel = document.getElementById('nenActiveLabel');
+
+      const starBtns = document.querySelectorAll('.star-btn');
+      const tierBadge = document.getElementById('tierBadge');
+      const toggleSheen = document.getElementById('toggleSheen');
+
+      const btnDownloadPortrait = document.getElementById('btnDownloadPortrait');
+      const btnDownloadLandscape = document.getElementById('btnDownloadLandscape');
+
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.remove('toast-enter');
+        void toast.offsetWidth;
+        toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      // ==========================================
+      // 3. CANVAS GEOMETRY HELPERS
+      // ==========================================
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      /**
+       * Draws the iconic Hunter Association XX + Crimson Diamond Emblem
+       * inside a crisp white box with a double black inner border.
+       */
+      function drawHunterEmblem(ctx, x, y, w, h) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x, y, w, h);
+
+        // Double crisp inner black border
+        const pad = Math.min(w, h) * 0.044;
+        const borderW = Math.max(3, Math.min(w, h) * 0.016);
+        ctx.strokeStyle = '#14161A';
+        ctx.lineWidth = borderW;
+        ctx.strokeRect(x + pad, y + pad, w - pad * 2, h - pad * 2);
+
+        const ex = x + w * 0.12;
+        const ey = y + h * 0.14;
+        const ew = w * 0.76;
+        const eh = h * 0.72;
+        const cx = ex + ew / 2;
+        const cy = ey + eh / 2;
+
+        const strokeThick = ew * 0.058;
+        const serifH = eh * 0.046;
+        const leftOuterX = ex + ew * 0.09;
+        const rightOuterX = ex + ew * 0.91;
+        const topY = ey + serifH * 0.5;
+        const botY = ey + eh - serifH * 0.5;
+
+        const dTopY = topY + eh * 0.02;
+        const dBotY = botY - eh * 0.02;
+        const dLeftX = cx - ew * 0.17;
+        const dRightX = cx + ew * 0.17;
+
+        // Crimson Red Diamond
+        ctx.fillStyle = '#D92638';
+        ctx.beginPath();
+        ctx.moveTo(cx, dTopY);
+        ctx.lineTo(dRightX, cy);
+        ctx.lineTo(cx, dBotY);
+        ctx.lineTo(dLeftX, cy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Interlocking XX strokes
+        ctx.strokeStyle = '#14161A';
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'miter';
+
+        ctx.lineWidth = strokeThick * 1.06;
+        ctx.beginPath();
+        ctx.moveTo(leftOuterX + ew * 0.04, topY);
+        ctx.lineTo(cx + ew * 0.02, botY);
+        ctx.stroke();
+
+        ctx.lineWidth = strokeThick * 0.78;
+        ctx.beginPath();
+        ctx.moveTo(cx + ew * 0.01, topY);
+        ctx.lineTo(leftOuterX + ew * 0.04, botY);
+        ctx.stroke();
+
+        ctx.lineWidth = strokeThick * 1.06;
+        ctx.beginPath();
+        ctx.moveTo(cx - ew * 0.01, topY);
+        ctx.lineTo(rightOuterX - ew * 0.04, botY);
+        ctx.stroke();
+
+        ctx.lineWidth = strokeThick * 0.78;
+        ctx.beginPath();
+        ctx.moveTo(rightOuterX - ew * 0.04, topY);
+        ctx.lineTo(cx - ew * 0.02, botY);
+        ctx.stroke();
+
+        // Crisp inner red diamond
+        ctx.fillStyle = '#D92638';
+        const inset = strokeThick * 0.44;
+        ctx.beginPath();
+        ctx.moveTo(cx, dTopY + inset * 1.3);
+        ctx.lineTo(dRightX - inset * 0.95, cy);
+        ctx.lineTo(cx, dBotY - inset * 1.3);
+        ctx.lineTo(dLeftX + inset * 0.95, cy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sharp Horizontal Serifs
+        ctx.fillStyle = '#14161A';
+        ctx.fillRect(ex + ew * 0.01, ey, ew * 0.21, serifH);
+        ctx.fillRect(cx - ew * 0.14, ey, ew * 0.28, serifH);
+        ctx.fillRect(ex + ew * 0.78, ey, ew * 0.21, serifH);
+
+        ctx.fillRect(ex + ew * 0.01, ey + eh - serifH, ew * 0.21, serifH);
+        ctx.fillRect(cx - ew * 0.14, ey + eh - serifH, ew * 0.28, serifH);
+        ctx.fillRect(ex + ew * 0.78, ey + eh - serifH, ew * 0.21, serifH);
+      }
+
+      /**
+       * Draws the authentic Hunter License white barcode strip
+       */
+      function drawBarcodeStrip(ctx, x, y, w, h) {
+        ctx.fillStyle = '#F4F6F8';
+        ctx.fillRect(x, y, w, h);
+
+        const leftHeavyEnd = x + w * 0.08;
+        const leftFineEnd = x + w * 0.31;
+        const rightFineStart = x + w * 0.69;
+        const rightHeavyStart = x + w * 0.92;
+
+        const heavyPattern = [0.007, 0.012, 0.005, 0.010, 0.004, 0.012, 0.006];
+        let cursor = x + w * 0.008;
+        ctx.fillStyle = '#14161A';
+        heavyPattern.forEach((bw, idx) => {
+          const barW = w * bw;
+          ctx.fillRect(cursor, y, barW, h);
+          cursor += barW + w * (idx % 2 === 0 ? 0.006 : 0.004);
+        });
+
+        cursor = rightHeavyStart + w * 0.004;
+        heavyPattern.slice().reverse().forEach((bw, idx) => {
+          const barW = w * bw;
+          if (cursor + barW <= x + w - w * 0.006) {
+            ctx.fillRect(cursor, y, barW, h);
+          }
+          cursor += barW + w * (idx % 2 === 0 ? 0.005 : 0.006);
+        });
+
+        // Fine vertical lines across center
+        ctx.fillStyle = 'rgba(20, 22, 26, 0.30)';
+        const step = Math.max(4, w * 0.0078);
+        for (let bx = leftHeavyEnd + step; bx < leftFineEnd; bx += step) {
+          ctx.fillRect(bx, y, Math.max(1.5, w * 0.0022), h);
+        }
+        for (let bx = rightFineStart; bx < rightHeavyStart - step * 0.5; bx += step) {
+          ctx.fillRect(bx, y, Math.max(1.5, w * 0.0022), h);
+        }
+      }
+
+      /**
+       * Draws authentic geometric Hunter x Hunter script characters
+       */
+      function drawHxHGlyph(ctx, id, x, y, size, lineWidth) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = '#14161A';
+        ctx.fillStyle = '#14161A';
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const s = size;
+        const h = size * 0.5;
+        ctx.beginPath();
+
+        switch (id % 16) {
+          case 0:
+            ctx.moveTo(s * 0.1, s * 0.15); ctx.lineTo(s * 0.9, s * 0.15);
+            ctx.moveTo(h, s * 0.15); ctx.lineTo(h, s * 0.85);
+            ctx.moveTo(s * 0.05, s * 0.85); ctx.lineTo(s * 0.95, s * 0.85);
+            break;
+          case 1:
+            ctx.moveTo(s * 0.15, s * 0.15); ctx.lineTo(s * 0.28, s * 0.42);
+            ctx.moveTo(s * 0.48, s * 0.12); ctx.lineTo(s * 0.55, s * 0.38);
+            ctx.moveTo(s * 0.85, s * 0.18); ctx.quadraticCurveTo(s * 0.72, s * 0.72, s * 0.25, s * 0.88);
+            break;
+          case 2:
+            ctx.moveTo(h, s * 0.12); ctx.lineTo(h, s * 0.85);
+            ctx.moveTo(s * 0.1, s * 0.85); ctx.lineTo(s * 0.9, s * 0.85);
+            break;
+          case 3:
+            ctx.moveTo(s * 0.18, s * 0.18); ctx.lineTo(s * 0.82, s * 0.82);
+            ctx.moveTo(s * 0.82, s * 0.18); ctx.lineTo(s * 0.18, s * 0.82);
+            break;
+          case 4:
+            ctx.moveTo(s * 0.78, s * 0.12); ctx.lineTo(s * 0.78, s * 0.82); ctx.lineTo(s * 0.15, s * 0.82);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(s * 0.42, s * 0.45, lineWidth * 0.75, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            return;
+          case 5:
+            ctx.arc(h, h, lineWidth * 0.95, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            return;
+          case 6:
+            ctx.moveTo(s * 0.68, s * 0.88); ctx.lineTo(s * 0.68, s * 0.12);
+            ctx.lineTo(s * 0.16, s * 0.62); ctx.lineTo(s * 0.86, s * 0.62);
+            break;
+          case 7:
+            ctx.moveTo(s * 0.82, s * 0.14); ctx.lineTo(s * 0.18, s * 0.86);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(s * 0.26, s * 0.26, s * 0.13, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(s * 0.74, s * 0.74, s * 0.13, 0, Math.PI * 2);
+            break;
+          case 8:
+            ctx.moveTo(s * 0.25, s * 0.14); ctx.lineTo(s * 0.82, s * 0.86);
+            ctx.moveTo(s * 0.52, s * 0.48); ctx.lineTo(s * 0.16, s * 0.86);
+            break;
+          case 9:
+            ctx.moveTo(h, s * 0.12); ctx.lineTo(h, s * 0.88);
+            ctx.moveTo(s * 0.2, s * 0.42); ctx.lineTo(h, s * 0.12); ctx.lineTo(s * 0.8, s * 0.42);
+            break;
+          case 10:
+            ctx.moveTo(s * 0.18, s * 0.15); ctx.lineTo(s * 0.82, s * 0.85);
+            ctx.lineTo(s * 0.82, s * 0.15); ctx.lineTo(s * 0.18, s * 0.85);
+            ctx.closePath();
+            break;
+          case 11:
+            ctx.moveTo(s * 0.18, s * 0.15); ctx.lineTo(h, s * 0.52); ctx.lineTo(s * 0.82, s * 0.15);
+            ctx.moveTo(h, s * 0.15); ctx.lineTo(h, s * 0.88);
+            break;
+          case 12:
+            ctx.moveTo(s * 0.2, s * 0.18); ctx.lineTo(s * 0.82, s * 0.18);
+            ctx.lineTo(s * 0.82, s * 0.82); ctx.lineTo(s * 0.2, s * 0.82);
+            ctx.moveTo(s * 0.2, h); ctx.lineTo(s * 0.55, h);
+            break;
+          case 13:
+            ctx.moveTo(s * 0.22, s * 0.15); ctx.lineTo(s * 0.78, h); ctx.lineTo(s * 0.22, s * 0.85);
+            break;
+          case 14:
+            ctx.moveTo(s * 0.34, s * 0.14); ctx.lineTo(s * 0.34, s * 0.86);
+            ctx.moveTo(s * 0.66, s * 0.14); ctx.lineTo(s * 0.66, s * 0.86);
+            break;
+          case 15:
+            ctx.moveTo(s * 0.18, s * 0.2); ctx.lineTo(s * 0.82, s * 0.26);
+            ctx.moveTo(s * 0.15, h); ctx.lineTo(s * 0.85, s * 0.54);
+            ctx.moveTo(s * 0.18, s * 0.8); ctx.lineTo(s * 0.82, s * 0.86);
+            break;
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawHxHLine(ctx, glyphIds, startX, startY, glyphSize, gap, lineWidth) {
+        let cx = startX;
+        for (let i = 0; i < glyphIds.length; i++) {
+          drawHxHGlyph(ctx, glyphIds[i], cx, startY, glyphSize, lineWidth);
+          cx += glyphSize + gap;
+        }
+      }
+
+      /**
+       * Draws a miniature Nen Hex Badge on the card in Custom Info Mode
+       */
+      function drawNenBadge(ctx, nenType, x, y, h) {
+        const padX = h * 0.42;
+        ctx.save();
+        ctx.font = `700 ${Math.round(h * 0.50)}px "JetBrains Mono", monospace`;
+        const textW = ctx.measureText(nenType).width;
+        const hexSize = h * 0.56;
+        const badgeW = padX * 2 + hexSize + h * 0.28 + textW;
+
+        roundRectPath(ctx, x, y, badgeW, h, h * 0.22);
+        ctx.fillStyle = '#14161A';
+        ctx.fill();
+
+        // Mini Hexagon
+        const hcx = x + padX + hexSize * 0.5;
+        const hcy = y + h * 0.5;
+        const r = hexSize * 0.46;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3 - Math.PI / 2;
+          const px = hcx + Math.cos(angle) * r;
+          const py = hcy + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = NEN_COLORS[nenType] || '#D92638';
+        ctx.lineWidth = Math.max(2, h * 0.06);
+        ctx.stroke();
+
+        // Center dot
+        ctx.beginPath();
+        ctx.arc(hcx, hcy, r * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = NEN_COLORS[nenType] || '#D92638';
+        ctx.fill();
+
+        // Text
+        ctx.fillStyle = '#D7EEF2';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(nenType, x + padX + hexSize + h * 0.28, y + h * 0.52);
+        ctx.restore();
+      }
+
+      /**
+       * Draws Star Rank Badges (1-Star, 2-Star, 3-Star)
+       */
+      function drawStars(ctx, count, x, y, size) {
+        if (count <= 0) return;
+        ctx.save();
+        const starColor = count === 3 ? '#D4AF37' : count === 2 ? '#64748B' : '#B45309';
+        ctx.fillStyle = starColor;
+        for (let i = 0; i < count; i++) {
+          const cx = x + i * (size * 1.25);
+          const cy = y;
+          const outerR = size * 0.52;
+          const innerR = size * 0.22;
+          ctx.beginPath();
+          for (let p = 0; p < 10; p++) {
+            const angle = (p * Math.PI) / 5 - Math.PI / 2;
+            const r = p % 2 === 0 ? outerR : innerR;
+            const px = cx + Math.cos(angle) * r;
+            const py = cy + Math.sin(angle) * r;
+            if (p === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      /**
+       * Draws the ID Photo Frame with viewfinder brackets & user photo
+       */
+      function drawPhotoFrame(ctx, x, y, w, h) {
+        const radius = Math.min(w, h) * 0.055;
+
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, radius);
+        ctx.fillStyle = '#EFF5F7';
+        ctx.fill();
+        ctx.clip();
+
+        if (state.photo) {
+          const img = state.photo;
+          const imgRatio = img.width / img.height;
+          const boxRatio = w / h;
+
+          let baseW, baseH;
+          if (imgRatio > boxRatio) {
+            baseH = h;
+            baseW = h * imgRatio;
+          } else {
+            baseW = w;
+            baseH = w / imgRatio;
+          }
+
+          const drawW = baseW * state.zoom;
+          const drawH = baseH * state.zoom;
+          const offsetX = (state.panX / 100) * (w * 0.65);
+          const offsetY = (state.panY / 100) * (h * 0.65);
+
+          ctx.drawImage(img, x + (w - drawW) / 2 + offsetX, y + (h - drawH) / 2 + offsetY, drawW, drawH);
+        } else {
+          // Clean stylized silhouette
+          ctx.fillStyle = '#D2DFE4';
+          ctx.beginPath();
+          ctx.arc(x + w / 2, y + h * 0.37, w * 0.21, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(x + w / 2, y + h * 0.94, w * 0.42, h * 0.30, 0, Math.PI, 0);
+          ctx.fill();
+
+          // Prompt text
+          ctx.fillStyle = '#50646E';
+          ctx.font = `800 ${Math.round(w * 0.082)}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('UPLOAD PHOTO', x + w / 2, y + h * 0.72);
+        }
+
+        // Subtle viewfinder corner brackets inside photo box
+        const bLen = Math.min(w, h) * 0.11;
+        const bPad = Math.min(w, h) * 0.065;
+        ctx.strokeStyle = state.photo ? 'rgba(255,255,255,0.45)' : '#8CA3AE';
+        ctx.lineWidth = Math.max(3, w * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(x + bPad, y + bPad + bLen); ctx.lineTo(x + bPad, y + bPad); ctx.lineTo(x + bPad + bLen, y + bPad);
+        ctx.moveTo(x + w - bPad - bLen, y + bPad); ctx.lineTo(x + w - bPad, y + bPad); ctx.lineTo(x + w - bPad, y + bPad + bLen);
+        ctx.moveTo(x + bPad, y + h - bPad - bLen); ctx.lineTo(x + bPad, y + h - bPad); ctx.lineTo(x + bPad + bLen, y + h - bPad);
+        ctx.moveTo(x + w - bPad - bLen, y + h - bPad); ctx.lineTo(x + w - bPad, y + h - bPad); ctx.lineTo(x + w - bPad, y + h - bPad - bLen);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Crisp photo frame border
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, radius);
+        ctx.strokeStyle = '#87A0AB';
+        ctx.lineWidth = Math.max(3, Math.min(w, h) * 0.014);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // ==========================================
+      // 4. MASTER LICENSE CARD RENDERER
+      // ==========================================
+      function renderLicense(canvas, orientation) {
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const outerR = Math.min(W, H) * 0.068;
+        const framePad = Math.min(W, H) * 0.048;
+
+        // 1. Outer Metallic Shell based on Star Rank Finish
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        let outerStroke = '#94A3B8';
+
+        if (state.stars === 3) {
+          // 3-Star Metallic Gold VIP Trim
+          bgGrad.addColorStop(0, '#FBF1C7');
+          bgGrad.addColorStop(0.35, '#D4AF37');
+          bgGrad.addColorStop(0.7, '#F3E5AB');
+          bgGrad.addColorStop(1, '#9E7B1E');
+          outerStroke = '#B48B22';
+        } else if (state.stars === 2) {
+          // 2-Star Silver/Platinum Sheen
+          bgGrad.addColorStop(0, '#FFFFFF');
+          bgGrad.addColorStop(0.4, '#CBD5E1');
+          bgGrad.addColorStop(0.75, '#F8FAFC');
+          bgGrad.addColorStop(1, '#94A3B8');
+          outerStroke = '#64748B';
+        } else if (state.stars === 1) {
+          // 1-Star Bronze-Gold Trim
+          bgGrad.addColorStop(0, '#F5E1C8');
+          bgGrad.addColorStop(0.45, '#CD7F32');
+          bgGrad.addColorStop(0.8, '#E6B88A');
+          bgGrad.addColorStop(1, '#8C5319');
+          outerStroke = '#9A5B1F';
+        } else {
+          // Standard Classic Anime Silver-White Shell
+          bgGrad.addColorStop(0, '#F9FAFB');
+          bgGrad.addColorStop(0.5, '#EEF2F6');
+          bgGrad.addColorStop(1, '#DCE2E8');
+          outerStroke = '#9AA3AD';
+        }
+
+        ctx.save();
+        roundRectPath(ctx, 4, 4, W - 8, H - 8, outerR);
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = outerStroke;
+        ctx.stroke();
+        ctx.restore();
+
+        // Inner card area
+        const ix = framePad;
+        const iy = framePad;
+        const iw = W - framePad * 2;
+        const ih = H - framePad * 2;
+        const innerR = outerR * 0.56;
+
+        ctx.save();
+        roundRectPath(ctx, ix, iy, iw, ih, innerR);
+        ctx.clip();
+
+        if (orientation === 'portrait') {
+          // ========================================
+          // PORTRAIT LAYOUT (1260 x 2000)
+          // ========================================
+          const blackH = ih * 0.565;
+          const barcodeY = iy + blackH * 0.745;
+          const barcodeH = ih * 0.115;
+          const blueY = iy + blackH;
+          const blueH = ih - blackH;
+
+          // Deep matte black top
+          ctx.fillStyle = '#14161A';
+          ctx.fillRect(ix, iy, iw, blackH);
+
+          // XX + Crimson Diamond Emblem
+          const embW = iw * 0.80;
+          const embH = blackH * 0.56;
+          drawHunterEmblem(ctx, ix + (iw - embW) / 2, iy + blackH * 0.095, embW, embH);
+
+          // Barcode strip
+          drawBarcodeStrip(ctx, ix + iw * 0.04, barcodeY, iw * 0.92, barcodeH);
+
+          // Pale ice-blue bottom
+          ctx.fillStyle = '#D7EEF2';
+          ctx.fillRect(ix, blueY, iw, blueH);
+
+          // Bold Hunter Script Header
+          const headerGlyphs = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+          const headerSize = iw * 0.088;
+          const headerGap = iw * 0.014;
+          const totalHeaderW = headerGlyphs.length * headerSize + (headerGlyphs.length - 1) * headerGap;
+          drawHxHLine(ctx, headerGlyphs, ix + (iw - totalHeaderW) / 2, blueY + blueH * 0.072, headerSize, headerGap, iw * 0.011);
+
+          // Photo Box on Right
+          const photoW = iw * 0.385;
+          const photoH = blueH * 0.625;
+          drawPhotoFrame(ctx, ix + iw * 0.565, blueY + blueH * 0.275, photoW, photoH);
+
+          // Left Data Area
+          const leftX = ix + iw * 0.062;
+          const leftAreaW = iw * 0.46;
+
+          if (state.mode === 'anime') {
+            const rows = [
+              [0, 1, 11, 12, 5, 9, 8, 3, 1],
+              [11, 8, 4, 10, 2, 9, 10, 11, 12],
+              [0, 1, 2, 3, 4, 5, 6, 7, 8],
+              [13, 10, 10, 11, 9, 13, 14, 13, 12],
+              [15, 1, 3, 4, 8, 5]
+            ];
+            const gSize = iw * 0.041;
+            const gGap = iw * 0.009;
+            const rowStep = blueH * 0.118;
+            rows.forEach((row, rIdx) => {
+              drawHxHLine(ctx, row, leftX, blueY + blueH * 0.305 + rIdx * rowStep, gSize, gGap, iw * 0.0058);
+            });
+          } else {
+            let curY = blueY + blueH * 0.295;
+
+            // Hunter Name
+            ctx.fillStyle = '#14161A';
+            ctx.font = `900 ${Math.round(iw * 0.049)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText((state.hunterName || 'HUNTER').toUpperCase(), leftX, curY, leftAreaW);
+            curY += blueH * 0.095;
+
+            // License ID Number
+            ctx.fillStyle = '#334155';
+            ctx.font = `700 ${Math.round(iw * 0.031)}px "JetBrains Mono", monospace`;
+            ctx.fillText(state.licenseNo || '#405-8821', leftX, curY, leftAreaW);
+            curY += blueH * 0.075;
+
+            // Divider
+            ctx.fillStyle = 'rgba(20, 22, 26, 0.22)';
+            ctx.fillRect(leftX, curY, leftAreaW * 0.90, 3);
+            curY += blueH * 0.055;
+
+            // Hunter Class
+            ctx.fillStyle = '#14161A';
+            ctx.font = `800 ${Math.round(iw * 0.028)}px Inter, sans-serif`;
+            ctx.fillText(state.hunterClass, leftX, curY, leftAreaW);
+            curY += blueH * 0.085;
+
+            // Nen Type Badge
+            drawNenBadge(ctx, state.nenType, leftX, curY, blueH * 0.095);
+            curY += blueH * 0.145;
+
+            // Star Rank or Script Accent
+            if (state.stars > 0) {
+              drawStars(ctx, state.stars, leftX + iw * 0.025, curY + iw * 0.025, iw * 0.052);
+            } else {
+              drawHxHLine(ctx, [15, 1, 3, 4, 8, 5], leftX, curY, iw * 0.034, iw * 0.008, iw * 0.005);
+            }
+          }
+
+        } else {
+          // ========================================
+          // LANDSCAPE LAYOUT (2000 x 1260)
+          // Left: Deep Matte Black (Emblem + Barcode)
+          // Right: Pale Ice-Blue (Script/Info + Photo)
+          // ========================================
+          const leftW = iw * 0.455;
+          const rightX = ix + leftW;
+          const rightW = iw - leftW;
+
+          // Left Matte Black Section
+          ctx.fillStyle = '#14161A';
+          ctx.fillRect(ix, iy, leftW, ih);
+
+          // XX + Crimson Diamond Emblem
+          const embW = leftW * 0.84;
+          const embH = ih * 0.56;
+          drawHunterEmblem(ctx, ix + (leftW - embW) / 2, iy + ih * 0.10, embW, embH);
+
+          // Horizontal Barcode Strip below emblem
+          drawBarcodeStrip(ctx, ix + leftW * 0.07, iy + ih * 0.74, leftW * 0.86, ih * 0.15);
+
+          // Right Pale Ice-Blue Section
+          ctx.fillStyle = '#D7EEF2';
+          ctx.fillRect(rightX, iy, rightW, ih);
+
+          // Top Bold Hunter Script Header across right panel
+          const headerGlyphs = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+          const headerSize = rightW * 0.088;
+          const headerGap = rightW * 0.015;
+          const totalHeaderW = headerGlyphs.length * headerSize + (headerGlyphs.length - 1) * headerGap;
+          drawHxHLine(ctx, headerGlyphs, rightX + (rightW - totalHeaderW) / 2, iy + ih * 0.085, headerSize, headerGap, rightW * 0.011);
+
+          // Photo Box on far right
+          const photoW = rightW * 0.39;
+          const photoH = ih * 0.60;
+          const photoX = rightX + rightW * 0.56;
+          const photoY = iy + ih * 0.285;
+          drawPhotoFrame(ctx, photoX, photoY, photoW, photoH);
+
+          // Info/Script Area on left of photo
+          const infoX = rightX + rightW * 0.055;
+          const infoW = rightW * 0.47;
+
+          if (state.mode === 'anime') {
+            const rows = [
+              [0, 1, 11, 12, 5, 9, 8, 3],
+              [11, 8, 4, 10, 2, 9, 10, 11],
+              [0, 1, 2, 3, 4, 5, 6, 7],
+              [13, 10, 10, 11, 9, 13, 14, 13],
+              [15, 1, 3, 4, 8, 5]
+            ];
+            const gSize = rightW * 0.044;
+            const gGap = rightW * 0.010;
+            const rowStep = ih * 0.112;
+            rows.forEach((row, rIdx) => {
+              drawHxHLine(ctx, row, infoX, iy + ih * 0.31 + rIdx * rowStep, gSize, gGap, rightW * 0.006);
+            });
+          } else {
+            let curY = iy + ih * 0.305;
+
+            // Hunter Name
+            ctx.fillStyle = '#14161A';
+            ctx.font = `900 ${Math.round(rightW * 0.052)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText((state.hunterName || 'HUNTER').toUpperCase(), infoX, curY, infoW);
+            curY += ih * 0.095;
+
+            // License ID
+            ctx.fillStyle = '#334155';
+            ctx.font = `700 ${Math.round(rightW * 0.032)}px "JetBrains Mono", monospace`;
+            ctx.fillText(state.licenseNo || '#405-8821', infoX, curY, infoW);
+            curY += ih * 0.075;
+
+            // Divider
+            ctx.fillStyle = 'rgba(20, 22, 26, 0.22)';
+            ctx.fillRect(infoX, curY, infoW * 0.90, 3);
+            curY += ih * 0.055;
+
+            // Hunter Class
+            ctx.fillStyle = '#14161A';
+            ctx.font = `800 ${Math.round(rightW * 0.030)}px Inter, sans-serif`;
+            ctx.fillText(state.hunterClass, infoX, curY, infoW);
+            curY += ih * 0.085;
+
+            // Nen Badge
+            drawNenBadge(ctx, state.nenType, infoX, curY, ih * 0.092);
+            curY += ih * 0.145;
+
+            // Stars or Script Accent
+            if (state.stars > 0) {
+              drawStars(ctx, state.stars, infoX + rightW * 0.028, curY + rightW * 0.028, rightW * 0.056);
+            } else {
+              drawHxHLine(ctx, [15, 1, 3, 4, 8, 5], infoX, curY, rightW * 0.036, rightW * 0.008, rightW * 0.005);
+            }
+          }
+        }
+
+        ctx.restore();
+
+        // Subtle inner bevel rim
+        ctx.save();
+        roundRectPath(ctx, ix, iy, iw, ih, innerR);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderAll() {
+        renderLicense(portraitCanvas, 'portrait');
+        renderLicense(landscapeCanvas, 'landscape');
+      }
+
+      // ==========================================
+      // 5. UI EVENT HANDLERS
+      // ==========================================
+      function setView(view) {
+        state.view = view;
+        const activeCls = ['bg-ha-crimson', 'text-white', 'shadow-sm'];
+        const inactiveCls = ['text-gray-400', 'hover:text-white'];
+
+        [
+          { btn: btnViewPortrait, key: 'portrait' },
+          { btn: btnViewLandscape, key: 'landscape' },
+          { btn: btnViewBoth, key: 'both' }
+        ].forEach(({ btn, key }) => {
+          if (key === view) {
+            btn.classList.add(...activeCls);
+            btn.classList.remove(...inactiveCls);
+          } else {
+            btn.classList.remove(...activeCls);
+            btn.classList.add(...inactiveCls);
+          }
+        });
+
+        portraitContainer.classList.toggle('hidden', view === 'landscape');
+        portraitContainer.classList.toggle('flex', view !== 'landscape');
+        landscapeContainer.classList.toggle('hidden', view === 'portrait');
+        landscapeContainer.classList.toggle('flex', view !== 'portrait');
+      }
+
+      btnViewPortrait.addEventListener('click', () => setView('portrait'));
+      btnViewLandscape.addEventListener('click', () => setView('landscape'));
+      btnViewBoth.addEventListener('click', () => setView('both'));
+
+      // Photo Upload
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Invalid file. Please upload PNG, JPG, or WebP.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            state.photo = img;
+            state.zoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+            syncSliders();
+            photoControls.classList.remove('opacity-45', 'pointer-events-none');
+            btnRemovePhoto.classList.remove('hidden');
+            renderAll();
+            showToast('Biometric photo synced to license.');
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener('click', () => photoInput.click());
+      photoInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-ha-crimson', 'bg-ha-crimson/10');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-ha-crimson', 'bg-ha-crimson/10');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-ha-crimson', 'bg-ha-crimson/10');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+      });
+
+      function syncSliders() {
+        zoomSlider.value = state.zoom;
+        panXSlider.value = state.panX;
+        panYSlider.value = state.panY;
+        zoomValue.textContent = `${Number(state.zoom).toFixed(2)}×`;
+        panXValue.textContent = `${state.panX}%`;
+        panYValue.textContent = `${state.panY}%`;
+      }
+
+      zoomSlider.addEventListener('input', (e) => {
+        state.zoom = parseFloat(e.target.value);
+        syncSliders();
+        renderAll();
+      });
+      panXSlider.addEventListener('input', (e) => {
+        state.panX = parseInt(e.target.value, 10);
+        syncSliders();
+        renderAll();
+      });
+      panYSlider.addEventListener('input', (e) => {
+        state.panY = parseInt(e.target.value, 10);
+        syncSliders();
+        renderAll();
+      });
+
+      btnResetPhoto.addEventListener('click', () => {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        syncSliders();
+        renderAll();
+      });
+
+      btnRemovePhoto.addEventListener('click', () => {
+        state.photo = null;
+        photoInput.value = '';
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        syncSliders();
+        photoControls.classList.add('opacity-45', 'pointer-events-none');
+        btnRemovePhoto.classList.add('hidden');
+        renderAll();
+        showToast('Biometric photo cleared.');
+      });
+
+      // Direct Drag-to-Pan on Card Canvases
+      [portraitCanvas, landscapeCanvas].forEach((canvasEl) => {
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const startDrag = (clientX, clientY) => {
+          if (!state.photo) return;
+          isDragging = true;
+          lastX = clientX;
+          lastY = clientY;
+        };
+
+        const moveDrag = (clientX, clientY) => {
+          if (!isDragging || !state.photo) return;
+          const dx = clientX - lastX;
+          const dy = clientY - lastY;
+          lastX = clientX;
+          lastY = clientY;
+          state.panX = Math.max(-100, Math.min(100, Math.round(state.panX + dx * 0.6)));
+          state.panY = Math.max(-100, Math.min(100, Math.round(state.panY + dy * 0.6)));
+          syncSliders();
+          renderAll();
+        };
+
+        const endDrag = () => { isDragging = false; };
+
+        canvasEl.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        canvasEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        canvasEl.addEventListener('touchmove', (e) => {
+          if (isDragging && e.touches.length === 1) {
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvasEl.addEventListener('touchend', endDrag);
+      });
+
+      // Issuance Format Switcher
+      function setMode(mode) {
+        state.mode = mode;
+        if (mode === 'anime') {
+          btnModeAnime.classList.add('bg-ha-ice', 'text-ha-obsidian', 'shadow-sm');
+          btnModeAnime.classList.remove('text-gray-400', 'hover:text-white');
+          btnModeCustom.classList.remove('bg-ha-ice', 'text-ha-obsidian', 'shadow-sm');
+          btnModeCustom.classList.add('text-gray-400', 'hover:text-white');
+          customFields.classList.add('hidden');
+          modeDescription.textContent = 'Exact anime replica: features authentic Hunter × Hunter script glyphs across the ice-blue lower panel with zero English text.';
+        } else {
+          btnModeCustom.classList.add('bg-ha-ice', 'text-ha-obsidian', 'shadow-sm');
+          btnModeCustom.classList.remove('text-gray-400', 'hover:text-white');
+          btnModeAnime.classList.remove('bg-ha-ice', 'text-ha-obsidian', 'shadow-sm');
+          btnModeAnime.classList.add('text-gray-400', 'hover:text-white');
+          customFields.classList.remove('hidden');
+          modeDescription.textContent = 'Custom Registry Issuance: embeds your Hunter Name, License ID, Class, and Nen Affinity badge.';
+        }
+        renderAll();
+      }
+
+      btnModeAnime.addEventListener('click', () => setMode('anime'));
+      btnModeCustom.addEventListener('click', () => setMode('custom'));
+
+      // Custom Info Listeners
+      inputName.addEventListener('input', (e) => { state.hunterName = e.target.value; renderAll(); });
+      inputLicenseNo.addEventListener('input', (e) => { state.licenseNo = e.target.value; renderAll(); });
+      selectClass.addEventListener('change', (e) => { state.hunterClass = e.target.value; renderAll(); });
+
+      // Nen Type Selector
+      nenBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.nenType = btn.dataset.nen;
+          nenActiveLabel.textContent = state.nenType;
+
+          nenBtns.forEach((b) => {
+            const active = b.dataset.nen === state.nenType;
+            b.classList.toggle('border-ha-crimson', active);
+            b.classList.toggle('bg-ha-crimson/20', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-ha-border', !active);
+            b.classList.toggle('bg-ha-obsidian', !active);
+            b.classList.toggle('text-gray-400', !active);
+          });
+
+          // Highlight active vertex on mini hex icon
+          Object.keys(NEN_COLORS).forEach((key) => {
+            const dot = document.getElementById(`nenDot-${key}`);
+            if (dot) {
+              const isSelected = key === state.nenType;
+              dot.setAttribute('r', isSelected ? '3.4' : '2.1');
+              dot.setAttribute('fill', isSelected ? NEN_COLORS[key] : '#64748B');
+            }
+          });
+
+          renderAll();
+        });
+      });
+
+      // Star Rank Finish Selector
+      const TIER_LABELS = ['Standard', '1-Star Bronze', '2-Star Platinum', '3-Star Gold VIP'];
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.stars = parseInt(btn.dataset.stars, 10);
+          tierBadge.textContent = TIER_LABELS[state.stars];
+
+          starBtns.forEach((b) => {
+            const active = parseInt(b.dataset.stars, 10) === state.stars;
+            b.classList.toggle('border-ha-crimson', active);
+            b.classList.toggle('bg-ha-crimson/15', active);
+            b.classList.toggle('border-ha-border', !active);
+            b.classList.toggle('bg-ha-obsidian', !active);
+          });
+          renderAll();
+        });
+      });
+
+      // 3D Tilt & Dynamic Holographic Glare
+      const tiltWrappers = document.querySelectorAll('[data-tilt]');
+
+      toggleSheen.addEventListener('change', (e) => {
+        state.sheenEnabled = e.target.checked;
+        tiltWrappers.forEach((el) => {
+          el.classList.toggle('tilt-disabled', !state.sheenEnabled);
+          el.classList.toggle('sheen-active', state.sheenEnabled);
+          if (!state.sheenEnabled) el.style.transform = '';
+        });
+      });
+
+      tiltWrappers.forEach((el) => {
+        const glare = el.querySelector('.card-glare');
+        el.addEventListener('mousemove', (e) => {
+          if (!state.sheenEnabled) return;
+          const rect = el.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotateY = (x - 0.5) * 16;
+          const rotateX = (0.5 - y) * 16;
+          el.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+          if (glare) {
+            glare.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+            glare.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+          }
+        });
+
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+
+      // 3x High-Res PNG Export
+      function downloadCard(orientation) {
+        const targetCanvas = orientation === 'portrait' ? portraitCanvas : landscapeCanvas;
+        renderLicense(targetCanvas, orientation);
+        const link = document.createElement('a');
+        const safeName = (state.mode === 'custom' && state.hunterName.trim())
+          ? state.hunterName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
+          : 'hunter-license';
+        link.download = `${safeName}-${orientation}-3x.png`;
+        link.href = targetCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Issued ${orientation.toUpperCase()} PNG (3× Resolution)!`);
+      }
+
+      btnDownloadPortrait.addEventListener('click', () => downloadCard('portrait'));
+      btnDownloadLandscape.addEventListener('click', () => downloadCard('landscape'));
+
+      // Initial Render
+      window.addEventListener('load', renderAll);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
