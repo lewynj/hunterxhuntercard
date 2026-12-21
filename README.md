@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/header.jpg" alt="Hunter x Hunter License Terminal" width="200" />
+  <img src="assets/header.png" alt="Hunter x Hunter License Terminal" width="200" />
 
   <h1>Hunter &times; Hunter &mdash; Official License Issuance Terminal</h1>
 
@@ -54,7 +54,7 @@ The **Official License Issuance Terminal** runs entirely client-side inside a si
 ```text
 hunterxhuntercard/
 ├── assets/
-│   └── header.jpg   # README header artwork
+│   └── header.png   # README header artwork
 ├── index.html       # Self-contained application (HTML, CSS, JS)
 └── README.md        # Project documentation
 ```
